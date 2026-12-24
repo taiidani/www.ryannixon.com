@@ -3,7 +3,7 @@ module github.com/taiidani/www.ryannixon.com
 go 1.25.0
 
 require (
-	github.com/gomarkdown/markdown v0.0.0-20241205020045-f7e15b2f3e62
+	github.com/gomarkdown/markdown v0.0.0-20261224152114-fe4e125c682f
 	github.com/hashicorp/hcl/v2 v2.25.0
 )
 
