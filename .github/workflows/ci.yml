@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gofmt
+            run: test -z "$(gofmt -l .)" || { gofmt -d .; exit 1; }
+          - name: go vet
+            run: go vet ./...
+          - name: go test
+            run: go test -race ./...
+          - name: go mod
+            run: go mod verify && go mod tidy -diff
+          - name: render
+            run: go run main.go
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+
+      - name: Run ${{ matrix.name }}
+        run: ${{ matrix.run }}
